@@ -25,7 +25,9 @@ maxram="4G"
 # maxram="64G"
 
 # map single ends in (un-guided|guided) modes (not|using) the gtf file
-for fq1 in $(ls ${reads}/*_1.fastq.gz); do
+for fq1 in "${reads}"/*_1.fastq.gz; do
+ # skip when no file matches (the glob then stays as text)
+ [ -e "${fq1}" ] || continue
 
  # get the base-name without end_suffix
  name=$(basename "${fq1}" "_1.fastq.gz")
